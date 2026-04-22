@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayProve ERP v3 | Coaching & Analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="public/css/style.css" />
+  <link rel="stylesheet" href="public/css/style_v2.css" />
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-wrap">
+        <div class="logo-icon">p</div>
+        <div class="logo-text">
+          <span class="logo-brand">play</span><span class="logo-brand2">prove</span>
+          <span class="logo-sub">Coaching Hub v3</span>
+        </div>
+      </div>
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- View Mode Switcher -->
+    <div class="view-switcher" id="viewSwitcher">
+      <button class="view-btn active" data-view="admin" onclick="switchView('admin')">
+        <i class="fas fa-shield-alt"></i> Admin
+      </button>
+      <button class="view-btn" data-view="coach" onclick="switchView('coach')">
+        <i class="fas fa-chalkboard-teacher"></i> Coach
+      </button>
+      <button class="view-btn" data-view="player" onclick="switchView('player')">
+        <i class="fas fa-running"></i> Player
+      </button>
+    </div>
+
+    <div class="sidebar-team">
+      <div class="team-badge">🏈</div>
+      <div>
+        <div class="team-name">서울 드래곤즈</div>
+        <div class="team-season">2026 시즌</div>
+      </div>
+    </div>
+
+    <div class="sidebar-scroll">
+      <!-- MANAGEMENT (Admin/Coach 전용) -->
+      <div class="sidebar-section-label view-admin view-coach">MANAGEMENT</div>
+      <nav class="sidebar-nav view-admin view-coach">
+        <a href="#" class="nav-item active" data-page="dashboard">
+          <i class="fas fa-th-large"></i><span>팀 대시보드</span>
+        </a>
+        <a href="#" class="nav-item" data-page="roster">
+          <i class="fas fa-users"></i><span>선수단 관리</span>
+        </a>
+        <a href="#" class="nav-item" data-page="attendance">
+          <i class="fas fa-calendar-check"></i><span>출결 관리</span>
+        </a>
+        <a href="#" class="nav-item" data-page="injury">
+          <i class="fas fa-medkit"></i><span>부상·컨디션</span>
+        </a>
+        <a href="#" class="nav-item view-admin" data-page="dues">
+          <i class="fas fa-won-sign"></i><span>회비 관리</span>
+          <span class="nav-tag-admin">ADMIN</span>
+        </a>
+        <a href="#" class="nav-item" data-page="depthchart">
+          <i class="fas fa-sitemap"></i><span>뎁스 차트</span>
+        </a>
+      </nav>
+
+      <!-- COACHING (Admin/Coach 전용) -->
+      <div class="sidebar-section-label view-admin view-coach" style="margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:12px">COACHING</div>
+      <nav class="sidebar-nav view-admin view-coach">
+        <a href="#" class="nav-item" data-page="performance">
+          <i class="fas fa-star"></i><span>역량 평가</span>
+          <span class="nav-badge-new">v3</span>
+        </a>
+        <a href="#" class="nav-item" data-page="simulator">
+          <i class="fas fa-dice-d20"></i><span>Roster 시뮬레이터</span>
+          <span class="nav-badge-new">v3</span>
+        </a>
+        <a href="#" class="nav-item" data-page="rapidcheck">
+          <i class="fas fa-bolt"></i><span>훈련 즉시평가</span>
+          <span class="nav-badge-new">v3</span>
+        </a>
+        <a href="#" class="nav-item" data-page="iip_coach">
+          <i class="fas fa-dumbbell"></i><span>IIP 관리</span>
+          <span class="nav-badge-new">v3</span>
+        </a>
+        <a href="#" class="nav-item" data-page="ai_tactical">
+          <i class="fas fa-robot"></i><span>AI 전술 어시스턴트</span>
+          <span class="nav-badge-new">v3</span>
+        </a>
+        <a href="#" class="nav-item" data-page="growth">
+          <i class="fas fa-chart-line"></i><span>성장 속도 분석</span>
+          <span class="nav-badge-new">v3</span>
+        </a>
+      </nav>
+
+      <!-- MY SPACE -->
+      <div class="sidebar-section-label" style="margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:12px">MY SPACE</div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item" data-page="mypage">
+          <i class="fas fa-user-circle"></i><span>내 페이지</span>
+        </a>
+        <a href="#" class="nav-item view-player" data-page="my_iip">
+          <i class="fas fa-tasks"></i><span>나의 훈련 과제</span>
+          <span class="nav-badge-new">v3</span>
+        </a>
+        <a href="#" class="nav-item" data-page="myfeed">
+          <i class="fas fa-rss"></i><span>My Feed</span>
+        </a>
+        <a href="#" class="nav-item" data-page="notices">
+          <i class="fas fa-bullhorn"></i><span>공지사항</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="player-switcher">
+        <div style="font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">현재 접속 (데모)</div>
+        <select id="currentPlayerSelect" onchange="switchCurrentPlayer(this.value)"
+          style="width:100%;padding:7px 10px;border-radius:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:12px;cursor:pointer;outline:none"></select>
+      </div>
+      <div class="user-info" id="sidebarUserInfo" style="margin-top:10px;cursor:pointer" onclick="navigate('mypage');closeSidebar()">
+        <div class="user-avatar" id="sidebarAvatar">?</div>
+        <div style="flex:1;min-width:0">
+          <div class="user-name" id="sidebarName">로딩 중...</div>
+          <div class="user-role" id="sidebarRole"></div>
+        </div>
+        <i class="fas fa-chevron-right" style="color:rgba(255,255,255,.3);font-size:11px;flex-shrink:0"></i>
+      </div>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main-wrap" id="mainWrap">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title" id="pageTitle">팀 대시보드</div>
+      <div class="topbar-right">
+        <!-- View Mode Badge -->
+        <div class="view-mode-badge" id="viewModeBadge">
+          <i class="fas fa-shield-alt"></i> <span id="viewModeLabel">Admin</span>
+        </div>
+        <span class="date-badge" id="todayDate"></span>
+        <div class="notif-wrap" id="notifWrap">
+          <button class="notif-btn" id="notifBtn" onclick="toggleNotifPanel()">
+            <i class="fas fa-bell"></i>
+            <span class="notif-dot" id="notifDot" style="display:none"></span>
+          </button>
+          <div class="notif-panel" id="notifPanel">
+            <div class="notif-panel-header">
+              <span style="font-weight:800;font-size:14px">알림</span>
+              <button onclick="markAllRead()" style="background:none;border:none;font-size:11px;color:var(--primary);font-weight:700;cursor:pointer">모두 읽음</button>
+            </div>
+            <div class="notif-list" id="notifList">
+              <div style="text-align:center;padding:20px;color:var(--gray-500);font-size:13px">알림 없음</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content" id="pageContent"></main>
+  </div>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- 스크립트 로드 순서 중요 -->
+  <script src="public/js/data.js"></script>
+  <script src="public/js/gamification.js"></script>
+  <script src="public/js/viewcontrol.js"></script>
+  <script src="public/js/coaching.js"></script>
+  <script src="public/js/simulator.js"></script>
+  <script src="public/js/iip.js"></script>
+  <script src="public/js/mypage.js"></script>
+  <script src="public/js/notifications.js"></script>
+  <script src="public/js/app.js"></script>
+</body>
+</html>
